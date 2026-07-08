@@ -1,0 +1,17 @@
+# Streamlit
+.streamlit/secrets.toml
+
+# IDE/Brain Directories
+brain/
+.gemini/
+.vscode/
+
+# Python Virtual Environments
+venv/
+env/
+.venv/
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
