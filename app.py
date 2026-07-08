@@ -4,7 +4,7 @@ import json
 
 # Set page config
 st.set_page_config(
-    page_title="WhatsYourIntent? | AI SEO Intent Classifier",
+    page_title="WhatsYourIntent?",
     page_icon="❓",
     layout="centered",
     initial_sidebar_state="collapsed"
@@ -154,7 +154,7 @@ st.markdown("""
 
 # Application Header
 st.markdown("<h1>WhatsYourIntent?</h1>", unsafe_allow_html=True)
-st.markdown("<div class='subtitle'>Zero-Shot Search Intent Classifier for FlyRank</div>", unsafe_allow_html=True)
+st.markdown("<div class='subtitle'>Zero-Shot Search Intent Classifier</div>", unsafe_allow_html=True)
 
 # Input section
 st.write("")
@@ -222,6 +222,6 @@ if submitted:
 # Footer
 st.markdown("""
 <div style="text-align: center; margin-top: 4rem; color: #64748b; font-size: 0.9rem;">
-    Powered by Groq & Qwen 3.6 • Built for FlyRank
+    Built by Aswin K J
 </div>
 """, unsafe_allow_html=True)
