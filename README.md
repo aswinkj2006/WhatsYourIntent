@@ -1,8 +1,8 @@
 # WhatsYourIntent? 🎯
 
-An elegant, blazing-fast Zero-Shot Search Intent Classifier built for modern SEO, powered by Groq and Qwen 2.5/Llama 3.
+An elegant, blazing-fast Zero-Shot Search Intent Classifier built for modern SEO, powered by Groq and Qwen 3.6 27B
 
-![App Screenshot](https://raw.githubusercontent.com/streamlit/streamlit/develop/docs/static/img/streamlit-logo.png) <!-- Update this with your actual screenshot -->
+Live on [https://whatsyourintent.streamlit.app/]
 
 ## What it does
 In SEO, understanding *why* a user is searching for a keyword (Search Intent) is the most critical factor for ranking. This tool uses Large Language Models (LLMs) to natively analyze any search query and classify it into one of the four main SEO funnels:
