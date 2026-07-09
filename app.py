@@ -33,14 +33,14 @@ st.markdown("""
         background-color: #0f172a;
         background-image: 
             radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
-            radial-gradient(at 50% 0%, hsla(225,39%,30%,0.5) 0, transparent 50%), 
-            radial-gradient(at 100% 0%, hsla(339,49%,30%,0.5) 0, transparent 50%);
+            radial-gradient(at 50% 0%, hsla(240, 49%, 30%,0.5) 0, transparent 50%), 
+            radial-gradient(at 100% 0%, hsla(180, 49%, 30%,0.5) 0, transparent 50%);
         color: #f8fafc;
     }
 
     h1 {
         text-align: center;
-        background: -webkit-linear-gradient(45deg, #3b82f6, #8b5cf6, #ec4899);
+        background: -webkit-linear-gradient(45deg, #3b82f6, #09aa81, #11a2a2);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         font-weight: 800;
@@ -57,54 +57,100 @@ st.markdown("""
         font-weight: 300;
     }
 
-    /* Input styling */
-    .stTextInput > div > div > input {
-        background-color: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 12px;
-        color: white;
-        padding: 15px 20px;
-        font-size: 1.1rem;
-        transition: all 0.3s ease;
-    }
-    
-    .stTextInput > div > div > input:focus {
-        border-color: #8b5cf6;
-        box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
-    }
-    
-    /* Form and Button styling */
-    [data-testid="stForm"] {
-        border: none;
-        padding: 0;
-        background-color: transparent;
-    }
+/* Glass input styling */
+.stTextInput {
+    position: relative;
+    overflow: hidden;
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 20px;
+    padding: 0.4rem 0.8rem;
+    box-shadow:
+        0 18px 40px rgba(2, 6, 23, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition: all 0.3s ease;
+}
 
-    .stButton > button, [data-testid="stFormSubmitButton"] > button {
-        background: linear-gradient(90deg, #3b82f6, #8b5cf6);
-        color: white;
-        border: none;
-        border-radius: 12px;
-        padding: 12px 24px;
-        font-size: 1.1rem;
-        font-weight: 600;
-        width: 100%;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
-    }
-    
-    .stButton > button:hover, [data-testid="stFormSubmitButton"] > button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
-        border: none;
-        color: white;
-    }
-    
-    .stButton > button:focus, [data-testid="stFormSubmitButton"] > button:focus {
-        color: white;
-        border: none;
-    }
+/* Remove ALL Streamlit/BaseWeb backgrounds */
+.stTextInput > div,
+.stTextInput > div > div,
+div[data-baseweb="input"],
+div[data-baseweb="base-input"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
 
+/* Actual text field */
+.stTextInput input,
+div[data-baseweb="input"] input,
+div[data-baseweb="base-input"] input {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: white !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0.95rem 1rem;
+    font-size: 1.1rem;
+}
+
+/* Placeholder */
+.stTextInput input::placeholder {
+    color: rgba(226,232,240,0.6) !important;
+}
+
+/* Focus */
+.stTextInput:focus-within {
+    border-color: rgba(59,130,246,.5);
+    box-shadow:
+        0 22px 48px rgba(2,6,23,.55),
+        0 0 0 1px rgba(59,130,246,.2),
+        inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+.stTextInput input:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+    
+/* Form and Button styling */
+.stForm {
+    border: none;
+    padding: 0;
+    background: transparent;
+}
+
+/* Center the submit button wrapper */
+div[data-testid="stFormSubmitButton"] {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center;
+    width: 100%;
+}
+
+/* Button */
+div[data-testid="stFormSubmitButton"] > button {
+    background: linear-gradient(90deg, #057a40, #05407a);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-size: 1.1rem;
+    font-weight: 600;
+
+    width: 18s0px !important;
+    margin: 0 !important;
+
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.1);
+}
+
+div[data-testid="stFormSubmitButton"] > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,153,153,.2);
+    color: white;
+}
     /* Result Card styling */
     .result-card {
         background: rgba(255, 255, 255, 0.05);
@@ -161,7 +207,7 @@ st.write("")
 with st.form(key="intent_form"):
     keyword = st.text_input("Enter a search query to analyze:", placeholder="e.g., best AI SEO tools for startups 2026", label_visibility="collapsed")
     st.write("")
-    submitted = st.form_submit_button("Analyze Intent ✨")
+    submitted = st.form_submit_button("Analyze Intent")
 
 # System prompt to define the SEO logic perfectly
 system_prompt = """You are an expert SEO AI. Classify the user's search query into ONE of these 4 intents:
